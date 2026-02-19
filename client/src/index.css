@@ -43,7 +43,7 @@
   --chart-3: 160 84% 39%;
   --chart-4: 186 91% 37%;
   --chart-5: 18 95% 48%;
-  --font-sans: Open Sans, sans-serif;
+  --font-sans: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-serif: Georgia, serif;
   --font-mono: Menlo, monospace;
   --radius: .5rem;
