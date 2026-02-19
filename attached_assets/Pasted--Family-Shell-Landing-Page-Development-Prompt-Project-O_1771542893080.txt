@@ -1,0 +1,315 @@
+# 🏠 Family Shell — Landing Page Development Prompt
+
+## Project Overview
+
+**Family Shell** is a premium family digital legacy platform that helps families preserve and share their precious memories, traditions, and legacy for generations to come. The tagline is: **"Where Memories Become Legacy"**.
+
+The application is built with **FastAPI + MongoDB** backend and **Flutter** mobile/web frontend. This prompt outlines how to build a stunning, modern **landing website** for this application using **HTML, CSS, and JavaScript** only.
+
+---
+
+## 🎯 Objective
+
+Build a beautiful, responsive, single-page landing website for the **Family Shell** app. The design should feel premium, warm, and family-oriented — combining modern web design trends (glassmorphism, smooth gradients, micro-animations) with an inviting, trustworthy aesthetic.
+
+---
+
+## 🎨 Design System & Branding
+
+### Brand Identity
+- **App Name**: Family Shell
+- **Tagline**: Where Memories Become Legacy
+- **Icon**: Home/Shell icon (🏠)
+- **Tone**: Warm, trustworthy, family-oriented, premium
+- **Copyright**: © 2026 Family Shell. All rights reserved.
+- **Website**: familyshell.com
+- **Support Email**: support@familyshell.com
+
+### Color Palette
+| Token | Hex | Usage |
+|-------|-----|-------|
+| Primary Indigo | `#4F46E5` | Primary buttons, links, accents |
+| Violet | `#7C3AED` | Gradient accent, hero section |
+| Dark Navy | `#1E293B` | Dark backgrounds, header/footer |
+| Slate 700 | `#334155` | Secondary dark backgrounds |
+| Slate 500 | `#475569` | Muted text, borders |
+| Emerald | `#059669` | Success states, family tree feature |
+| Cyan | `#0891B2` | Document vault feature accent |
+| Orange | `#EA580C` | Recipes feature accent |
+| Pink | `#DB2777` | Traditions feature accent |
+| Red | `#DC2626` | Health records feature accent |
+| White | `#FFFFFF` | Text on dark, card backgrounds |
+| Off-White | `#F8FAFC` | Light section backgrounds |
+| Light Gray | `#F1F5F9` | Card backgrounds (alt) |
+
+### Typography
+- **Primary Font**: `Inter` (from Google Fonts)
+- **Fallback**: `-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif`
+- **Heading Sizes**: Hero: 56px, Section: 36px, Card: 20px
+- **Body Text**: 16px, line-height: 1.6
+- **Letter Spacing**: Headings: -0.5px, Body: normal
+
+### Design Principles
+1. **Dark hero section** with gradient background (`#1E293B` → `#334155` → `#475569`)
+2. **Glassmorphism** on feature cards (translucent backgrounds, backdrop blur)
+3. **Smooth gradients** on buttons and accent elements (Indigo → Violet)
+4. **Subtle micro-animations**: fade-in on scroll, hover scale effects, floating elements
+5. **Rounded corners**: Cards 16px, Buttons 12px, Avatars/icons 24px
+6. **Soft box-shadows** for depth:
+   - Cards: `0 4px 24px rgba(0,0,0,0.08)`
+   - Elevated: `0 10px 40px rgba(79,70,229,0.15)`
+
+---
+
+## 📐 Page Structure & Sections
+
+### 1. Navigation Bar (Sticky)
+- **Position**: Fixed at top, transparent on hero → solid white/dark on scroll
+- **Logo**: App icon (gradient indigo-violet rounded square) + "Family Shell" text
+- **Nav Links**: Features, How It Works, Testimonials, Pricing, Contact
+- **CTA Button**: "Download App" (gradient indigo → violet button)
+- **Mobile**: Hamburger menu with slide-out drawer
+- **Behavior**: Smooth scroll to sections, backdrop-blur on scroll, shadow on scroll
+
+### 2. Hero / Banner Section
+- **Background**: Dark gradient (`#1E293B` → `#334155`) with decorative floating circles (radial gradients with low opacity indigo & cyan)
+- **Layout**: Two-column on desktop (text left, app mockup right), stacked on mobile
+- **Left Content**:
+  - Badge/pill: "🏠 Where Memories Become Legacy"
+  - Headline: "Your Family's Digital Legacy Starts Here"
+  - Subheadline: "Preserve precious memories, build family trees, share recipes & traditions, and stay connected across generations — all in one beautiful app."
+  - CTA Buttons:
+    - Primary: "Get Started Free" (gradient indigo → violet, with glow shadow)
+    - Secondary: "Watch Demo" (outline button with play icon)
+  - Small trust text: "Join 10,000+ families worldwide"
+- **Right Content**: App mockup/screenshot floating with subtle CSS animation (float up-down)
+- **Decorative**: Animated gradient orbs in background, particle/dot pattern overlay
+
+### 3. Trusted By / Stats Bar
+- **Background**: Slight off-white (`#F8FAFC`) or dark semi-transparent
+- **Layout**: Horizontal row of 3-4 stats
+  - "10K+" Families, "1M+" Memories Preserved, "50+" Countries, "4.9★" Rating
+- **Style**: Large bold numbers (indigo color), subtle label text below
+- **Animation**: Count-up animation when section scrolls into view
+
+### 4. Features Section
+- **Heading**: "Everything Your Family Needs"
+- **Subheading**: "A comprehensive platform to preserve, share, and celebrate your family heritage"
+- **Layout**: 2×3 grid of feature cards (responsive: 1 column on mobile)
+- **Feature Cards** (each with icon, title, description, and accent color):
+
+| # | Icon | Title | Description | Color |
+|---|------|-------|-------------|-------|
+| 1 | 📸 Photo Album | Memories & Albums | Store and share photos, videos, and precious moments with your family. Rich media support with smart organization. | `#4F46E5` |
+| 2 | 🌳 Family Tree | Family Genealogy | Build and explore your interactive family tree across generations. Discover connections and preserve your lineage. | `#059669` |
+| 3 | 🍳 Cookbook | Family Recipes | Preserve and share treasured family recipes passed down through generations. Never lose grandma's secret recipe. | `#EA580C` |
+| 4 | 📜 Legacy | Legacy Letters | Write heartfelt letters to future generations. Schedule messages for birthdays, milestones, and special moments. | `#7C3AED` |
+| 5 | 🏥 Health | Health Records | Securely store and manage family health information. Track hereditary conditions and medical history. | `#DC2626` |
+| 6 | 📁 Vault | Document Vault | Keep important family documents safe, organized, and accessible. Birth certificates, wills, and more. | `#0891B2` |
+
+- **Card Style**: White background, subtle border, colored icon badge (10% opacity bg), hover: lift + shadow increase
+- **Additional features strip** (smaller pills/badges below the grid):
+  - Family Timeline, Traditions & Milestones, Direct Messaging, Family Hubs, Parental Controls, Scheduled Posts, Communities, Reminders, Stories
+
+### 5. How It Works Section
+- **Heading**: "Get Started in Minutes"
+- **Layout**: 3-step horizontal timeline with connecting lines
+- **Steps**:
+  1. **Create Account** — "Sign up free and set up your family profile in seconds"
+  2. **Invite Family** — "Add family members and build your private family circle"
+  3. **Start Preserving** — "Upload memories, build your tree, and write legacy letters"
+- **Style**: Numbered circles (gradient indigo), connecting dotted line, icon illustration per step
+- **Animation**: Staggered fade-in as user scrolls
+
+### 6. App Showcase / Screenshots Section
+- **Heading**: "Beautiful on Every Device"
+- **Layout**: Interactive carousel/slider showing app screenshots
+- **Screenshots to show** (use mockup/placeholder images):
+  - Home Dashboard
+  - Family Tree view
+  - Memories Gallery
+  - Recipe Detail
+  - Chat / Direct Messages
+  - Family Timeline
+- **Style**: Phone mockup frame, centered with slight rotation on side items, dots indicator
+- **Background**: Light gradient or subtle pattern
+
+### 7. Testimonials Section
+- **Heading**: "Loved by Families Worldwide"
+- **Layout**: 3 testimonial cards in a row (carousel on mobile)
+- **Testimonial Cards**:
+  - Avatar placeholder (gradient circle with initials)
+  - Quote text (italic, gray)
+  - Name + relation descriptor ("Sarah M., Mother of 3")
+  - Star rating (5 stars, amber)
+- **Style**: Soft card with left accent border (indigo), quote icon decoration
+- **Sample Testimonials**:
+  1. "Family Shell has transformed how we keep our family history alive. My kids love scrolling through old photos with their grandparents!"
+  2. "The family tree feature is incredible. I discovered relatives I never knew about and connected with cousins across the globe."
+  3. "Finally, all our family recipes in one place! No more yellowed recipe cards getting lost. Our traditions are safe forever."
+
+### 8. Pricing Section (Optional)
+- **Heading**: "Simple, Family-Friendly Pricing"
+- **Layout**: 2-3 pricing cards (Free, Premium, Family Plan)
+- **Free Plan**: Basic features, limited storage
+- **Premium Plan** (highlighted): All features, unlimited storage, ad-free, priority support
+- **Family Plan**: Premium for the whole family, shared storage
+- **Style**: Center card (Premium) slightly elevated, gradient border, "Most Popular" badge
+
+### 9. Download / CTA Section
+- **Background**: Full-width gradient (indigo → violet) with floating decorative elements
+- **Heading**: "Start Preserving Your Family's Legacy Today"
+- **Subheading**: "Available on Android, iOS, and Web. Free to get started."
+- **Buttons**: Google Play badge, App Store badge, "Open Web App"
+- **Style**: White text on gradient, glowing CTA buttons
+
+### 10. Contact Us Section
+- **Heading**: "Get In Touch"
+- **Layout**: Two columns — contact form (left), contact info (right)
+- **Contact Form Fields**:
+  - Full Name (text input)
+  - Email Address (email input)
+  - Subject (dropdown: General Inquiry, Bug Report, Feature Request, Partnership, Support)
+  - Message (textarea)
+  - Submit Button ("Send Message" — gradient button)
+- **Contact Info**:
+  - Email: support@familyshell.app
+  - Privacy: privacy@familyshell.app
+  - Website: familyshell.app
+  - Social links: Twitter/X, Instagram, Facebook, LinkedIn (icon buttons)
+- **Style**: Cards with icons, subtle form field styling with focus states
+
+### 11. Footer
+- **Background**: Dark navy (`#1E293B`)
+- **Layout**: 4-column grid → stacked on mobile
+- **Columns**:
+  1. **Brand**: Logo + tagline + short description
+  2. **Product**: Features, Pricing, Download, Updates
+  3. **Company**: About, Blog, Careers, Contact
+  4. **Legal**: Terms of Service, Privacy Policy, GDPR, Cookies
+- **Bottom Bar**: Copyright text + social icons + "Made with ❤️ for families everywhere"
+
+---
+
+## ⚡ Interactions & Animations
+
+### Scroll Animations (using Intersection Observer)
+- **Fade-in up**: All sections fade up as they enter viewport
+- **Staggered delay**: Feature cards animate in sequence (100ms delay each)
+- **Counter animation**: Stats section numbers count up from 0
+- **Parallax**: Hero background elements move slower on scroll
+
+### Hover Effects
+- **Cards**: `transform: translateY(-4px)` + increased box-shadow
+- **Buttons**: Brightness increase + scale(1.02)
+- **Nav links**: Underline slides in from left
+- **Feature icons**: Gentle rotation or scale pulse
+
+### Micro-Animations
+- **Hero mockup**: Gentle floating animation (CSS `@keyframes float`)
+- **Gradient orbs**: Slow drift animation in hero background
+- **Loading state**: Skeleton shimmer on form submit
+- **Scroll indicator**: Bouncing chevron at bottom of hero
+
+---
+
+## 📱 Responsive Breakpoints
+
+| Breakpoint | Width | Layout Changes |
+|-----------|-------|---------------|
+| Mobile | < 640px | Single column, hamburger nav, stacked hero, smaller headings |
+| Tablet | 640px – 1024px | 2-column grids, slightly smaller hero |
+| Desktop | > 1024px | Full layout, side-by-side hero, 3-column grids |
+
+---
+
+## 🗂 File Structure
+
+```
+family-shell-landing/
+├── index.html          # Main HTML file (semantic, SEO-optimized)
+├── css/
+│   ├── styles.css      # Main stylesheet (custom properties, layout, components)
+│   └── animations.css  # All keyframe animations and scroll effects
+├── js/
+│   ├── app.js          # Main JS (nav scroll, smooth scroll, intersection observer)
+│   ├── counter.js      # Stats counter animation
+│   └── carousel.js     # Screenshot carousel logic
+├── images/
+│   ├── logo.svg        # Family Shell logo
+│   ├── hero-mockup.png # App mockup for hero section
+│   ├── screenshots/    # App screenshot images for carousel
+│   └── icons/          # Feature icons (or use emoji/SVG inline)
+└── README.md           # Setup instructions
+```
+
+---
+
+## 🔧 Technical Requirements
+
+### HTML
+- Semantic HTML5 (`<header>`, `<nav>`, `<main>`, `<section>`, `<footer>`)
+- Proper heading hierarchy (single `<h1>`, then `<h2>` per section)
+- Meta tags for SEO (title, description, Open Graph, Twitter Cards)
+- Unique IDs on every section for smooth scrolling
+- Accessibility: ARIA labels, alt text, focus states, keyboard navigation
+- Favicon and Apple touch icon
+
+### CSS
+- **CSS Custom Properties** (variables) for all design tokens (colors, spacing, radius, shadows)
+- **CSS Grid & Flexbox** for responsive layouts
+- **No frameworks** — pure vanilla CSS
+- `prefers-reduced-motion` media query for accessibility
+- `prefers-color-scheme` support for automatic dark/light mode (optional bonus)
+- Smooth transitions on all interactive elements
+- `scroll-behavior: smooth` on `html`
+
+### JavaScript
+- **Vanilla JS only** — no jQuery or frameworks
+- **Intersection Observer API** for scroll-triggered animations
+- **Smooth scroll** for navigation links
+- **Mobile nav toggle** (hamburger menu)
+- **Form validation** with feedback (Contact form)
+- **Counter animation** for stats section
+- **Carousel/slider** for app screenshots (touch-friendly)
+- **Sticky nav** with background change on scroll
+
+---
+
+## 🎯 SEO Meta Tags
+
+```html
+<title>Family Shell — Where Memories Become Legacy | Family Digital Platform</title>
+<meta name="description" content="Family Shell helps families preserve and share their precious memories, traditions, recipes, and legacy for generations to come. Build family trees, store health records, and stay connected.">
+<meta name="keywords" content="family app, family memories, genealogy, family tree, digital legacy, family recipes, heritage, family traditions">
+<meta property="og:title" content="Family Shell — Where Memories Become Legacy">
+<meta property="og:description" content="Preserve memories, build family trees, share recipes & traditions. Your family's digital legacy platform.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://familyshell.app">
+```
+
+---
+
+## ✅ Quality Checklist
+
+- [ ] Responsive across all breakpoints (mobile, tablet, desktop)
+- [ ] Smooth scroll animations with Intersection Observer
+- [ ] Sticky navigation with transparent → solid background transition
+- [ ] All feature cards with hover effects
+- [ ] Working mobile hamburger menu with slide animation
+- [ ] Contact form with client-side validation
+- [ ] Stats counter animation on scroll
+- [ ] Screenshot carousel with touch/swipe support
+- [ ] Accessible (keyboard nav, ARIA labels, focus states, alt texts)
+- [ ] `prefers-reduced-motion` respected
+- [ ] SEO meta tags and Open Graph data
+- [ ] Fast load time (optimized images, minimal CSS/JS)
+- [ ] Cross-browser compatible (Chrome, Firefox, Safari, Edge)
+- [ ] Beautiful typography with Inter font
+- [ ] Premium gradient and glassmorphism effects
+- [ ] Footer with all necessary links
+- [ ] "Made with ❤️ for families everywhere" in footer
+
+---
+
+> **Design Philosophy**: The landing page should immediately communicate warmth, trust, and premium quality. A visitor should feel that this is a lovingly crafted product built for families — not a cold tech tool. Every interaction should feel smooth and delightful. The design should rival top-tier SaaS landing pages while maintaining the family-friendly, approachable tone.
