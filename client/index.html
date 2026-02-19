@@ -1,25 +1,1209 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <title>Family Shell — Where Memories Become Legacy | Family Digital Platform</title>
-    <meta name="description" content="Family Shell helps families preserve and share their precious memories, traditions, recipes, and legacy for generations to come. Build family trees, store health records, and stay connected.">
-    <meta name="keywords" content="family app, family memories, genealogy, family tree, digital legacy, family recipes, heritage, family traditions">
-    <meta property="og:title" content="Family Shell — Where Memories Become Legacy">
-    <meta property="og:description" content="Preserve memories, build family trees, share recipes & traditions. Your family's digital legacy platform.">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://familyshell.app">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Family Shell — Where Memories Become Legacy">
-    <meta name="twitter:description" content="Preserve memories, build family trees, share recipes & traditions. Your family's digital legacy platform.">
-    <link rel="icon" type="image/png" href="/favicon.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Family Shell — Where Memories Become Legacy | Family Digital Platform</title>
+  <meta name="description" content="Family Shell helps families preserve and share their precious memories, traditions, recipes, and legacy for generations to come. Build family trees, store health records, and stay connected.">
+  <meta name="keywords" content="family app, family memories, genealogy, family tree, digital legacy, family recipes, heritage, family traditions">
+  <meta property="og:title" content="Family Shell — Where Memories Become Legacy">
+  <meta property="og:description" content="Preserve memories, build family trees, share recipes & traditions. Your family's digital legacy platform.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://familyshell.app">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Family Shell — Where Memories Become Legacy">
+  <meta name="twitter:description" content="Preserve memories, build family trees, share recipes & traditions.">
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      color: #1E293B;
+      background: #fff;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+    button { cursor: pointer; border: none; background: none; font-family: inherit; }
+    ul { list-style: none; }
+
+    /* ──── NAV ──── */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      transition: background .3s, box-shadow .3s, border-color .3s;
+      border-bottom: 1px solid transparent;
+    }
+    .nav.scrolled {
+      background: rgba(255,255,255,0.97);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 1px 12px rgba(0,0,0,0.06);
+      border-bottom-color: #E2E8F0;
+    }
+    .nav-inner {
+      max-width: 1200px; margin: 0 auto; padding: 0 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      height: 72px;
+    }
+    .nav-logo { display: flex; align-items: center; gap: 10px; }
+    .nav-logo-icon {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, #4F46E5, #7C3AED);
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-weight: 700; font-size: 13px;
+    }
+    .nav-logo-text { font-weight: 700; font-size: 18px; letter-spacing: -0.3px; transition: color .3s; color: #fff; }
+    .nav.scrolled .nav-logo-text { color: #1E293B; }
+    .nav-links { display: flex; align-items: center; gap: 4px; }
+    .nav-links a {
+      padding: 8px 14px; font-size: 14px; font-weight: 500; border-radius: 8px;
+      transition: color .2s, background .2s; color: rgba(255,255,255,0.8);
+    }
+    .nav-links a:hover { color: #fff; }
+    .nav.scrolled .nav-links a { color: #475569; }
+    .nav.scrolled .nav-links a:hover { color: #4F46E5; background: #F1F5F9; }
+    .nav-cta {
+      padding: 9px 20px; border-radius: 10px; font-size: 14px; font-weight: 600;
+      background: linear-gradient(135deg, #4F46E5, #7C3AED);
+      color: #fff; box-shadow: 0 4px 14px rgba(79,70,229,0.3);
+      transition: transform .15s, box-shadow .15s;
+    }
+    .nav-cta:hover { transform: scale(1.03); box-shadow: 0 6px 20px rgba(79,70,229,0.35); }
+    .hamburger { display: none; padding: 8px; color: #fff; transition: color .3s; }
+    .nav.scrolled .hamburger { color: #1E293B; }
+    .hamburger svg { width: 24px; height: 24px; }
+    .mobile-menu {
+      display: none; position: fixed; top: 72px; left: 0; right: 0; bottom: 0;
+      background: #fff; padding: 16px; z-index: 99;
+      flex-direction: column; gap: 4px;
+      animation: slideDown .25s ease;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      display: block; padding: 14px 16px; color: #475569; font-weight: 500; font-size: 15px;
+      border-radius: 10px; transition: background .15s;
+    }
+    .mobile-menu a:hover { background: #F1F5F9; color: #4F46E5; }
+    .mobile-menu .nav-cta { text-align: center; margin-top: 8px; display: block; }
+    @keyframes slideDown { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+    @media (max-width: 768px) {
+      .nav-links, .nav > .nav-inner > .nav-cta { display: none; }
+      .hamburger { display: block; }
+    }
+
+    /* ──── HERO ──── */
+    .hero {
+      position: relative; min-height: 100vh; display: flex; align-items: center;
+      background: linear-gradient(135deg, #1E293B 0%, #334155 50%, #475569 100%);
+      overflow: hidden; padding: 100px 0 80px;
+    }
+    .hero-dots {
+      position: absolute; inset: 0;
+      background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,0.04) 1px, transparent 0);
+      background-size: 40px 40px;
+    }
+    .hero-orb {
+      position: absolute; border-radius: 50%; pointer-events: none;
+    }
+    .hero-orb-1 {
+      width: 350px; height: 350px; top: 5%; left: 8%;
+      background: radial-gradient(circle, rgba(79,70,229,0.15), transparent 70%);
+      animation: drift1 8s ease-in-out infinite;
+    }
+    .hero-orb-2 {
+      width: 420px; height: 420px; bottom: 5%; right: 10%;
+      background: radial-gradient(circle, rgba(8,145,178,0.12), transparent 70%);
+      animation: drift2 10s ease-in-out infinite;
+    }
+    .hero-orb-3 {
+      width: 200px; height: 200px; top: 40%; right: 30%;
+      background: radial-gradient(circle, rgba(124,58,237,0.1), transparent 70%);
+      animation: drift3 12s ease-in-out infinite;
+    }
+    @keyframes drift1 { 0%,100% { transform: translate(0,0); } 50% { transform: translate(30px,-20px); } }
+    @keyframes drift2 { 0%,100% { transform: translate(0,0); } 50% { transform: translate(-20px,30px); } }
+    @keyframes drift3 { 0%,100% { transform: translate(0,0); } 50% { transform: translate(15px,15px); } }
+
+    .hero-inner {
+      position: relative; max-width: 1200px; margin: 0 auto; padding: 0 24px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 8px 16px; border-radius: 100px;
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.1);
+      backdrop-filter: blur(8px); margin-bottom: 28px;
+    }
+    .hero-badge-icon {
+      width: 22px; height: 22px; border-radius: 6px;
+      background: linear-gradient(135deg, #4F46E5, #7C3AED);
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-size: 9px; font-weight: 700;
+    }
+    .hero-badge span { color: rgba(255,255,255,0.9); font-size: 14px; font-weight: 500; }
+    .hero h1 {
+      font-size: clamp(36px, 5vw, 56px); font-weight: 800; color: #fff;
+      line-height: 1.1; letter-spacing: -1px; margin-bottom: 24px;
+    }
+    .hero h1 em {
+      font-style: normal;
+      background: linear-gradient(135deg, #818CF8, #A78BFA);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-sub { font-size: 18px; color: rgba(255,255,255,0.6); line-height: 1.7; margin-bottom: 40px; max-width: 520px; }
+    .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 28px; }
+    .btn-primary {
+      padding: 14px 28px; border-radius: 12px; font-size: 15px; font-weight: 600;
+      background: linear-gradient(135deg, #4F46E5, #7C3AED);
+      color: #fff; box-shadow: 0 8px 24px rgba(79,70,229,0.35);
+      display: inline-flex; align-items: center; gap: 8px;
+      transition: transform .15s, box-shadow .15s;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(79,70,229,0.4); }
+    .btn-secondary {
+      padding: 14px 28px; border-radius: 12px; font-size: 15px; font-weight: 600;
+      background: rgba(255,255,255,0.06); color: #fff;
+      border: 1px solid rgba(255,255,255,0.15); backdrop-filter: blur(8px);
+      display: inline-flex; align-items: center; gap: 8px;
+      transition: background .15s;
+    }
+    .btn-secondary:hover { background: rgba(255,255,255,0.12); }
+    .hero-trust { color: rgba(255,255,255,0.4); font-size: 14px; display: flex; align-items: center; gap: 8px; }
+    .hero-trust svg { width: 16px; height: 16px; }
+    .hero-mockup { display: flex; justify-content: center; }
+    .hero-phone {
+      position: relative; animation: float 4s ease-in-out infinite;
+    }
+    .hero-phone-glow {
+      position: absolute; inset: -32px; border-radius: 48px;
+      background: linear-gradient(135deg, rgba(79,70,229,0.2), rgba(124,58,237,0.2));
+      filter: blur(32px);
+    }
+    .hero-phone img {
+      position: relative; width: 280px; border-radius: 40px;
+      border: 6px solid rgba(255,255,255,0.1);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.3);
+    }
+    @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+    .hero-chevron {
+      position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%);
+      animation: bounce 2s infinite; color: rgba(255,255,255,0.3);
+    }
+    .hero-chevron svg { width: 24px; height: 24px; }
+    @keyframes bounce { 0%,100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(8px); } }
+    @media (max-width: 900px) {
+      .hero-inner { grid-template-columns: 1fr; text-align: center; gap: 48px; }
+      .hero-sub { margin-left: auto; margin-right: auto; }
+      .hero-btns { justify-content: center; }
+      .hero-trust { justify-content: center; }
+      .hero-mockup { order: -1; }
+      .hero-phone img { width: 220px; }
+    }
+
+    /* ──── STATS ──── */
+    .stats { background: #F8FAFC; border-top: 1px solid #E2E8F0; border-bottom: 1px solid #E2E8F0; }
+    .stats-inner {
+      max-width: 1200px; margin: 0 auto; padding: 56px 24px;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; text-align: center;
+    }
+    .stat-num { font-size: clamp(28px, 3vw, 40px); font-weight: 800; color: #4F46E5; margin-bottom: 4px; }
+    .stat-label { font-size: 14px; color: #475569; font-weight: 500; }
+    .stat-star { color: #F59E0B; vertical-align: middle; }
+    @media (max-width: 640px) { .stats-inner { grid-template-columns: repeat(2, 1fr); } }
+
+    /* ──── SECTION COMMON ──── */
+    .section { padding: 96px 0; }
+    .section-alt { background: #F8FAFC; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    .section-header { text-align: center; margin-bottom: 56px; }
+    .section-header h2 {
+      font-size: clamp(28px, 3.5vw, 36px); font-weight: 800; color: #1E293B;
+      letter-spacing: -0.5px; margin-bottom: 12px;
+    }
+    .section-header p { font-size: 18px; color: #475569; max-width: 560px; margin: 0 auto; }
+
+    /* ──── FEATURES ──── */
+    .features-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+    }
+    .feature-card {
+      background: #fff; border: 1px solid #E2E8F0; border-radius: 16px;
+      padding: 28px; transition: transform .25s, box-shadow .25s;
+    }
+    .feature-card:hover { transform: translateY(-4px); box-shadow: 0 10px 40px rgba(79,70,229,0.1); }
+    .feature-icon {
+      width: 48px; height: 48px; border-radius: 14px; margin-bottom: 18px;
+      display: flex; align-items: center; justify-content: center; font-size: 22px;
+      transition: transform .25s;
+    }
+    .feature-card:hover .feature-icon { transform: scale(1.1); }
+    .feature-card h3 { font-size: 18px; font-weight: 700; color: #1E293B; margin-bottom: 8px; }
+    .feature-card p { font-size: 14px; color: #475569; line-height: 1.7; }
+    .extra-features {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 40px;
+    }
+    .extra-pill {
+      padding: 8px 18px; font-size: 13px; font-weight: 500; color: #475569;
+      background: #F1F5F9; border: 1px solid #E2E8F0; border-radius: 100px;
+    }
+    @media (max-width: 900px) { .features-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px) { .features-grid { grid-template-columns: 1fr; } }
+
+    /* ──── HOW IT WORKS ──── */
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; position: relative; }
+    .steps-line {
+      display: none; position: absolute; top: 40px; left: 20%; right: 20%; height: 2px;
+      background: linear-gradient(90deg, rgba(79,70,229,0.15), rgba(124,58,237,0.25), rgba(79,70,229,0.15));
+    }
+    @media (min-width: 769px) { .steps-line { display: block; } }
+    .step { text-align: center; position: relative; }
+    .step-icon {
+      width: 64px; height: 64px; border-radius: 18px; margin: 0 auto 20px;
+      background: linear-gradient(135deg, #4F46E5, #7C3AED);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 8px 24px rgba(79,70,229,0.2); position: relative;
+    }
+    .step-icon svg { width: 28px; height: 28px; color: #fff; }
+    .step-num {
+      position: absolute; top: -8px; right: -8px; width: 26px; height: 26px;
+      border-radius: 50%; background: #fff; border: 2px solid #4F46E5;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 700; color: #4F46E5;
+    }
+    .step h3 { font-size: 20px; font-weight: 700; color: #1E293B; margin-bottom: 8px; }
+    .step p { font-size: 14px; color: #475569; max-width: 280px; margin: 0 auto; }
+    @media (max-width: 768px) { .steps { grid-template-columns: 1fr; gap: 48px; } }
+
+    /* ──── SCREENSHOTS ──── */
+    .carousel-wrap { position: relative; overflow: hidden; }
+    .carousel-viewport { overflow: hidden; }
+    .carousel-track { display: flex; gap: 16px; }
+    .carousel-slide {
+      flex: 0 0 25%; min-width: 0; padding: 0 8px; transition: transform .3s, opacity .3s;
+    }
+    .carousel-slide img {
+      width: 100%; aspect-ratio: 9/16; object-fit: cover;
+      border-radius: 24px; border: 4px solid #E2E8F0;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+    }
+    .carousel-slide .slide-label { text-align: center; font-size: 14px; font-weight: 500; color: #475569; margin-top: 14px; }
+    .carousel-controls { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 32px; }
+    .carousel-btn {
+      width: 40px; height: 40px; border-radius: 10px; border: 1px solid #E2E8F0;
+      background: #fff; display: flex; align-items: center; justify-content: center;
+      color: #475569; transition: background .15s, color .15s;
+    }
+    .carousel-btn:hover { background: #F1F5F9; color: #4F46E5; }
+    .carousel-btn svg { width: 18px; height: 18px; }
+    .carousel-dots { display: flex; gap: 8px; }
+    .carousel-dot {
+      width: 8px; height: 8px; border-radius: 100px; background: #CBD5E1;
+      transition: background .2s, width .2s;
+    }
+    .carousel-dot.active { width: 24px; background: #4F46E5; }
+    @media (max-width: 900px) { .carousel-slide { flex: 0 0 40%; } }
+    @media (max-width: 600px) { .carousel-slide { flex: 0 0 65%; } }
+
+    /* ──── TESTIMONIALS ──── */
+    .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .testimonial-card {
+      background: #fff; border: 1px solid #E2E8F0; border-radius: 16px;
+      padding: 28px; position: relative; overflow: visible;
+    }
+    .testimonial-accent {
+      position: absolute; top: 0; left: 0; width: 4px; height: 100%;
+      border-radius: 16px 0 0 16px;
+      background: linear-gradient(180deg, #4F46E5, #7C3AED);
+    }
+    .testimonial-stars { display: flex; gap: 3px; margin-bottom: 14px; }
+    .testimonial-stars svg { width: 16px; height: 16px; color: #F59E0B; fill: #F59E0B; }
+    .testimonial-quote { font-size: 14px; color: #475569; font-style: italic; line-height: 1.8; margin-bottom: 20px; }
+    .testimonial-author { display: flex; align-items: center; gap: 12px; }
+    .testimonial-avatar {
+      width: 40px; height: 40px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-size: 14px; font-weight: 600;
+    }
+    .testimonial-name { font-size: 14px; font-weight: 600; color: #1E293B; }
+    .testimonial-role { font-size: 12px; color: #475569; }
+    @media (max-width: 900px) { .testimonials-grid { grid-template-columns: 1fr; } }
+
+    /* ──── PRICING ──── */
+    .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; max-width: 960px; margin: 0 auto; align-items: start; }
+    .pricing-card {
+      background: #fff; border: 1px solid #E2E8F0; border-radius: 16px; padding: 32px;
+      position: relative;
+    }
+    .pricing-card.featured {
+      border: 2px solid transparent;
+      background-image: linear-gradient(#fff, #fff), linear-gradient(135deg, #4F46E5, #7C3AED);
+      background-origin: border-box; background-clip: padding-box, border-box;
+      box-shadow: 0 10px 40px rgba(79,70,229,0.15);
+    }
+    .pricing-badge {
+      position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+      background: linear-gradient(135deg, #4F46E5, #7C3AED);
+      color: #fff; font-size: 12px; font-weight: 600;
+      padding: 5px 16px; border-radius: 100px;
+    }
+    .pricing-card h3 { font-size: 18px; font-weight: 700; color: #1E293B; margin-bottom: 4px; }
+    .pricing-desc { font-size: 14px; color: #475569; margin-bottom: 20px; }
+    .pricing-price { margin-bottom: 24px; }
+    .pricing-price .amount { font-size: 40px; font-weight: 800; color: #1E293B; }
+    .pricing-price .period { font-size: 14px; color: #475569; }
+    .pricing-btn {
+      display: block; width: 100%; padding: 12px; border-radius: 10px;
+      font-size: 14px; font-weight: 600; text-align: center;
+      margin-bottom: 24px; transition: transform .15s;
+    }
+    .pricing-btn:hover { transform: scale(1.02); }
+    .pricing-btn-primary {
+      background: linear-gradient(135deg, #4F46E5, #7C3AED);
+      color: #fff; box-shadow: 0 4px 14px rgba(79,70,229,0.3);
+    }
+    .pricing-btn-outline {
+      background: #fff; color: #1E293B;
+      border: 1px solid #E2E8F0;
+    }
+    .pricing-features li {
+      display: flex; align-items: flex-start; gap: 10px; font-size: 14px;
+      color: #475569; padding: 6px 0;
+    }
+    .pricing-features svg { width: 16px; height: 16px; color: #059669; flex-shrink: 0; margin-top: 2px; }
+    @media (max-width: 900px) { .pricing-grid { grid-template-columns: 1fr; max-width: 400px; } }
+
+    /* ──── CTA ──── */
+    .cta-section {
+      position: relative; padding: 96px 0; overflow: hidden;
+      background: linear-gradient(135deg, #4F46E5, #7C3AED);
+      text-align: center;
+    }
+    .cta-orb {
+      position: absolute; border-radius: 50%; background: rgba(255,255,255,0.05);
+      pointer-events: none;
+    }
+    .cta-orb-1 { width: 260px; height: 260px; top: -60px; right: -60px; animation: drift1 6s ease-in-out infinite; }
+    .cta-orb-2 { width: 200px; height: 200px; bottom: -40px; left: -40px; animation: drift2 8s ease-in-out infinite; }
+    .cta-section h2 { font-size: clamp(28px, 3.5vw, 36px); font-weight: 800; color: #fff; letter-spacing: -0.5px; margin-bottom: 12px; position: relative; }
+    .cta-section p { font-size: 18px; color: rgba(255,255,255,0.8); margin-bottom: 36px; position: relative; }
+    .cta-btns { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; position: relative; }
+    .cta-btn-white {
+      padding: 14px 28px; border-radius: 12px; font-size: 15px; font-weight: 600;
+      background: #fff; color: #1E293B; box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+      display: inline-flex; align-items: center; gap: 10px;
+      transition: transform .15s, box-shadow .15s;
+    }
+    .cta-btn-white:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(0,0,0,0.15); }
+    .cta-btn-white svg { width: 20px; height: 20px; }
+    .cta-btn-outline {
+      padding: 14px 28px; border-radius: 12px; font-size: 15px; font-weight: 600;
+      background: rgba(255,255,255,0.1); color: #fff;
+      border: 1px solid rgba(255,255,255,0.25); backdrop-filter: blur(8px);
+      display: inline-flex; align-items: center; gap: 10px;
+      transition: background .15s;
+    }
+    .cta-btn-outline:hover { background: rgba(255,255,255,0.18); }
+    .cta-btn-outline svg { width: 20px; height: 20px; }
+
+    /* ──── CONTACT ──── */
+    .contact-grid { display: grid; grid-template-columns: 3fr 2fr; gap: 32px; max-width: 960px; margin: 0 auto; }
+    .contact-form-card { background: #fff; border: 1px solid #E2E8F0; border-radius: 16px; padding: 32px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { margin-bottom: 18px; }
+    .form-group label { display: block; font-size: 14px; font-weight: 600; color: #1E293B; margin-bottom: 6px; }
+    .form-input, .form-select, .form-textarea {
+      width: 100%; padding: 10px 14px; border-radius: 10px; border: 1px solid #E2E8F0;
+      font-size: 14px; font-family: inherit; color: #1E293B;
+      background: #fff; transition: border-color .2s, box-shadow .2s; outline: none;
+    }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: #4F46E5; box-shadow: 0 0 0 3px rgba(79,70,229,0.1);
+    }
+    .form-input::placeholder, .form-textarea::placeholder { color: #94A3B8; }
+    .form-textarea { resize: none; min-height: 120px; }
+    .form-submit {
+      width: 100%; padding: 12px; border-radius: 10px; font-size: 15px; font-weight: 600;
+      background: linear-gradient(135deg, #4F46E5, #7C3AED);
+      color: #fff; box-shadow: 0 4px 14px rgba(79,70,229,0.3);
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      transition: transform .15s, box-shadow .15s;
+    }
+    .form-submit:hover { transform: scale(1.02); box-shadow: 0 6px 20px rgba(79,70,229,0.35); }
+    .form-submit:disabled { opacity: 0.7; cursor: not-allowed; transform: none; }
+    .form-toast {
+      position: fixed; bottom: 24px; right: 24px; padding: 14px 24px;
+      border-radius: 12px; font-size: 14px; font-weight: 500;
+      color: #fff; z-index: 200; animation: slideUp .3s ease;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+    }
+    .form-toast.success { background: #059669; }
+    .form-toast.error { background: #DC2626; }
+    @keyframes slideUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    .contact-info { display: flex; flex-direction: column; gap: 16px; }
+    .contact-info-card { background: #fff; border: 1px solid #E2E8F0; border-radius: 16px; padding: 20px; display: flex; gap: 14px; }
+    .contact-info-icon {
+      width: 40px; height: 40px; border-radius: 10px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .contact-info-icon svg { width: 20px; height: 20px; }
+    .contact-info-card h4 { font-size: 14px; font-weight: 600; color: #1E293B; margin-bottom: 4px; }
+    .contact-info-card p { font-size: 14px; color: #475569; }
+    .social-links { display: flex; gap: 10px; }
+    .social-link {
+      width: 40px; height: 40px; border-radius: 10px; background: #F1F5F9;
+      display: flex; align-items: center; justify-content: center;
+      color: #475569; transition: background .15s, color .15s;
+    }
+    .social-link:hover { background: rgba(79,70,229,0.1); color: #4F46E5; }
+    .social-link svg { width: 16px; height: 16px; }
+    @media (max-width: 900px) {
+      .contact-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+
+    /* ──── FOOTER ──── */
+    .footer { background: #1E293B; color: #fff; }
+    .footer-inner {
+      max-width: 1200px; margin: 0 auto; padding: 64px 24px 0;
+      display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 40px;
+    }
+    .footer-brand p { font-size: 14px; color: rgba(255,255,255,0.5); line-height: 1.7; margin: 12px 0 16px; }
+    .footer-socials { display: flex; gap: 10px; }
+    .footer-social {
+      width: 36px; height: 36px; border-radius: 10px; background: rgba(255,255,255,0.08);
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,0.5); transition: background .15s, color .15s;
+    }
+    .footer-social:hover { background: rgba(255,255,255,0.15); color: #fff; }
+    .footer-social svg { width: 16px; height: 16px; }
+    .footer-col h4 { font-size: 14px; font-weight: 600; margin-bottom: 16px; }
+    .footer-col a { display: block; font-size: 14px; color: rgba(255,255,255,0.5); padding: 4px 0; transition: color .15s; }
+    .footer-col a:hover { color: #fff; }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.08); margin-top: 48px;
+      padding: 20px 24px; max-width: 1200px; margin-left: auto; margin-right: auto;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .footer-bottom p { font-size: 13px; color: rgba(255,255,255,0.35); }
+    .footer-bottom .heart { color: #EF4444; }
+    @media (max-width: 768px) {
+      .footer-inner { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 480px) {
+      .footer-inner { grid-template-columns: 1fr; }
+    }
+
+    /* ──── SCROLL ANIMATIONS ──── */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: .1s; }
+    .reveal-delay-2 { transition-delay: .2s; }
+    .reveal-delay-3 { transition-delay: .3s; }
+    .reveal-delay-4 { transition-delay: .4s; }
+    .reveal-delay-5 { transition-delay: .5s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav" id="navbar">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-logo">
+        <div class="nav-logo-icon">FS</div>
+        <span class="nav-logo-text">Family Shell</span>
+      </a>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#testimonials">Testimonials</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <a href="#download" class="nav-cta">Download App</a>
+      <button class="hamburger" id="hamburgerBtn" aria-label="Toggle menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#features">Features</a>
+    <a href="#how-it-works">How It Works</a>
+    <a href="#testimonials">Testimonials</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#contact">Contact</a>
+    <a href="#download" class="nav-cta">Download App</a>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero-dots"></div>
+    <div class="hero-orb hero-orb-1"></div>
+    <div class="hero-orb hero-orb-2"></div>
+    <div class="hero-orb hero-orb-3"></div>
+    <div class="hero-inner">
+      <div>
+        <div class="hero-badge">
+          <div class="hero-badge-icon">FS</div>
+          <span>Where Memories Become Legacy</span>
+        </div>
+        <h1>Your Family's Digital Legacy <em>Starts Here</em></h1>
+        <p class="hero-sub">Preserve precious memories, build family trees, share recipes &amp; traditions, and stay connected across generations &mdash; all in one beautiful app.</p>
+        <div class="hero-btns">
+          <a href="#download" class="btn-primary">
+            Get Started Free
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+          <button class="btn-secondary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            Watch Demo
+          </button>
+        </div>
+        <p class="hero-trust">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          Join 10,000+ families worldwide
+        </p>
+      </div>
+      <div class="hero-mockup">
+        <div class="hero-phone">
+          <div class="hero-phone-glow"></div>
+          <img src="/images/hero-mockup.png" alt="Family Shell App" />
+        </div>
+      </div>
+    </div>
+    <div class="hero-chevron">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats" id="stats">
+    <div class="stats-inner">
+      <div class="reveal">
+        <div class="stat-num" data-target="10000" data-suffix="+">0</div>
+        <div class="stat-label">Families</div>
+      </div>
+      <div class="reveal reveal-delay-1">
+        <div class="stat-num" data-target="1000000" data-suffix="+">0</div>
+        <div class="stat-label">Memories Preserved</div>
+      </div>
+      <div class="reveal reveal-delay-2">
+        <div class="stat-num" data-target="50" data-suffix="+">0</div>
+        <div class="stat-label">Countries</div>
+      </div>
+      <div class="reveal reveal-delay-3">
+        <div class="stat-num" data-target="4.9" data-suffix="&#9733;" data-decimal="true">0</div>
+        <div class="stat-label">App Rating</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="section" id="features">
+    <div class="container">
+      <div class="section-header reveal">
+        <h2>Everything Your Family Needs</h2>
+        <p>A comprehensive platform to preserve, share, and celebrate your family heritage</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card reveal reveal-delay-1">
+          <div class="feature-icon" style="background:rgba(79,70,229,0.1)">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4F46E5" stroke-width="2" stroke-linecap="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+          </div>
+          <h3>Memories &amp; Albums</h3>
+          <p>Store and share photos, videos, and precious moments with your family. Rich media support with smart organization.</p>
+        </div>
+        <div class="feature-card reveal reveal-delay-2">
+          <div class="feature-icon" style="background:rgba(5,150,105,0.1)">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round"><path d="M17 10V4h-2"/><path d="M2 20h2"/><path d="M4 20v-6a4 4 0 0 1 4-4h.5"/><path d="M12 20v-10a4 4 0 0 1 4-4h.5"/><path d="M14 20h8"/><path d="M6 20h4"/></svg>
+          </div>
+          <h3>Family Genealogy</h3>
+          <p>Build and explore your interactive family tree across generations. Discover connections and preserve your lineage.</p>
+        </div>
+        <div class="feature-card reveal reveal-delay-3">
+          <div class="feature-icon" style="background:rgba(234,88,12,0.1)">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#EA580C" stroke-width="2" stroke-linecap="round"><path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z"/><line x1="6" y1="17" x2="18" y2="17"/></svg>
+          </div>
+          <h3>Family Recipes</h3>
+          <p>Preserve and share treasured family recipes passed down through generations. Never lose grandma's secret recipe.</p>
+        </div>
+        <div class="feature-card reveal reveal-delay-1">
+          <div class="feature-icon" style="background:rgba(124,58,237,0.1)">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7C3AED" stroke-width="2" stroke-linecap="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
+          </div>
+          <h3>Legacy Letters</h3>
+          <p>Write heartfelt letters to future generations. Schedule messages for birthdays, milestones, and special moments.</p>
+        </div>
+        <div class="feature-card reveal reveal-delay-2">
+          <div class="feature-icon" style="background:rgba(220,38,38,0.1)">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="2" stroke-linecap="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+          </div>
+          <h3>Health Records</h3>
+          <p>Securely store and manage family health information. Track hereditary conditions and medical history.</p>
+        </div>
+        <div class="feature-card reveal reveal-delay-3">
+          <div class="feature-icon" style="background:rgba(8,145,178,0.1)">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0891B2" stroke-width="2" stroke-linecap="round"><rect x="2" y="6" width="20" height="14" rx="2"/><path d="M12 6V2"/><path d="M2 10h20"/></svg>
+          </div>
+          <h3>Document Vault</h3>
+          <p>Keep important family documents safe, organized, and accessible. Birth certificates, wills, and more.</p>
+        </div>
+      </div>
+      <div class="extra-features reveal">
+        <span class="extra-pill">Family Timeline</span>
+        <span class="extra-pill">Traditions &amp; Milestones</span>
+        <span class="extra-pill">Direct Messaging</span>
+        <span class="extra-pill">Family Hubs</span>
+        <span class="extra-pill">Parental Controls</span>
+        <span class="extra-pill">Scheduled Posts</span>
+        <span class="extra-pill">Communities</span>
+        <span class="extra-pill">Reminders</span>
+        <span class="extra-pill">Stories</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section section-alt" id="how-it-works">
+    <div class="container">
+      <div class="section-header reveal">
+        <h2>Get Started in Minutes</h2>
+        <p>Three simple steps to preserve your family's legacy</p>
+      </div>
+      <div class="steps">
+        <div class="steps-line"></div>
+        <div class="step reveal reveal-delay-1">
+          <div class="step-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
+            <span class="step-num">1</span>
+          </div>
+          <h3>Create Account</h3>
+          <p>Sign up free and set up your family profile in seconds</p>
+        </div>
+        <div class="step reveal reveal-delay-2">
+          <div class="step-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span class="step-num">2</span>
+          </div>
+          <h3>Invite Family</h3>
+          <p>Add family members and build your private family circle</p>
+        </div>
+        <div class="step reveal reveal-delay-3">
+          <div class="step-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            <span class="step-num">3</span>
+          </div>
+          <h3>Start Preserving</h3>
+          <p>Upload memories, build your tree, and write legacy letters</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREENSHOTS -->
+  <section class="section" id="screenshots">
+    <div class="container">
+      <div class="section-header reveal">
+        <h2>Beautiful on Every Device</h2>
+        <p>Experience Family Shell across all your devices</p>
+      </div>
+      <div class="carousel-wrap reveal">
+        <div class="carousel-viewport" id="carouselViewport">
+          <div class="carousel-track" id="carouselTrack">
+            <div class="carousel-slide"><img src="/images/hero-mockup.png" alt="Home Dashboard" loading="lazy"><div class="slide-label">Home Dashboard</div></div>
+            <div class="carousel-slide"><img src="/images/screenshot-family-tree.png" alt="Family Tree" loading="lazy"><div class="slide-label">Family Tree</div></div>
+            <div class="carousel-slide"><img src="/images/screenshot-memories.png" alt="Memories Gallery" loading="lazy"><div class="slide-label">Memories Gallery</div></div>
+            <div class="carousel-slide"><img src="/images/screenshot-recipes.png" alt="Recipe Detail" loading="lazy"><div class="slide-label">Recipe Detail</div></div>
+            <div class="carousel-slide"><img src="/images/screenshot-chat.png" alt="Direct Messages" loading="lazy"><div class="slide-label">Direct Messages</div></div>
+          </div>
+        </div>
+        <div class="carousel-controls">
+          <button class="carousel-btn" id="carouselPrev" aria-label="Previous">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <div class="carousel-dots" id="carouselDots"></div>
+          <button class="carousel-btn" id="carouselNext" aria-label="Next">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="section section-alt" id="testimonials">
+    <div class="container">
+      <div class="section-header reveal">
+        <h2>Loved by Families Worldwide</h2>
+        <p>See what families are saying about Family Shell</p>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card reveal reveal-delay-1">
+          <div class="testimonial-accent"></div>
+          <div class="testimonial-stars">
+            <svg viewBox="0 0 24 24" fill="#F59E0B" stroke="#F59E0B" stroke-width="1"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg viewBox="0 0 24 24" fill="#F59E0B" stroke="#F59E0B" stroke-width="1"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg viewBox="0 0 24 24" fill="#F59E0B" stroke="#F59E0B" stroke-width="1"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg viewBox="0 0 24 24" fill="#F59E0B" stroke="#F59E0B" stroke-width="1"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg viewBox="0 0 24 24" fill="#F59E0B" stroke="#F59E0B" stroke-width="1"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <p class="testimonial-quote">&ldquo;Family Shell has transformed how we keep our family history alive. My kids love scrolling through old photos with their grandparents!&rdquo;</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar" style="background:linear-gradient(135deg,#4F46E5,#7C3AED)">SM</div>
+            <div>
+              <div class="testimonial-name">Sarah M.</div>
+              <div class="testimonial-role">Mother of 3</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card reveal reveal-delay-2">
+          <div class="testimonial-accent"></div>
+          <div class="testimonial-stars">
+            <svg viewBox="0 0 24 24" fill="#F59E0B" stroke="#F59E0B" stroke-width="1"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg viewBox="0 0 24 24" fill="#F59E0B" stroke="#F59E0B" stroke-width="1"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg viewBox="0 0 24 24" fill="#F59E0B" stroke="#F59E0B" stroke-width="1"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg viewBox="0 0 24 24" fill="#F59E0B" stroke="#F59E0B" stroke-width="1"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg viewBox="0 0 24 24" fill="#F59E0B" stroke="#F59E0B" stroke-width="1"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <p class="testimonial-quote">&ldquo;The family tree feature is incredible. I discovered relatives I never knew about and connected with cousins across the globe.&rdquo;</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar" style="background:linear-gradient(135deg,#059669,#0891B2)">JK</div>
+            <div>
+              <div class="testimonial-name">James K.</div>
+              <div class="testimonial-role">Genealogy Enthusiast</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card reveal reveal-delay-3">
+          <div class="testimonial-accent"></div>
+          <div class="testimonial-stars">
+            <svg viewBox="0 0 24 24" fill="#F59E0B" stroke="#F59E0B" stroke-width="1"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg viewBox="0 0 24 24" fill="#F59E0B" stroke="#F59E0B" stroke-width="1"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg viewBox="0 0 24 24" fill="#F59E0B" stroke="#F59E0B" stroke-width="1"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg viewBox="0 0 24 24" fill="#F59E0B" stroke="#F59E0B" stroke-width="1"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg viewBox="0 0 24 24" fill="#F59E0B" stroke="#F59E0B" stroke-width="1"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <p class="testimonial-quote">&ldquo;Finally, all our family recipes in one place! No more yellowed recipe cards getting lost. Our traditions are safe forever.&rdquo;</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar" style="background:linear-gradient(135deg,#EA580C,#DB2777)">ML</div>
+            <div>
+              <div class="testimonial-name">Maria L.</div>
+              <div class="testimonial-role">Grandmother</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="section" id="pricing">
+    <div class="container">
+      <div class="section-header reveal">
+        <h2>Simple, Family-Friendly Pricing</h2>
+        <p>Choose the plan that fits your family</p>
+      </div>
+      <div class="pricing-grid">
+        <div class="pricing-card reveal reveal-delay-1">
+          <h3>Free</h3>
+          <p class="pricing-desc">Perfect for getting started</p>
+          <div class="pricing-price"><span class="amount">$0</span> <span class="period">forever</span></div>
+          <a href="#download" class="pricing-btn pricing-btn-outline">Get Started</a>
+          <ul class="pricing-features">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>Up to 500 memories</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>Basic family tree</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>5 family recipes</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>1 GB storage</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>Community support</li>
+          </ul>
+        </div>
+        <div class="pricing-card featured reveal reveal-delay-2">
+          <div class="pricing-badge">Most Popular</div>
+          <h3>Premium</h3>
+          <p class="pricing-desc">Everything for your family</p>
+          <div class="pricing-price"><span class="amount">$9.99</span> <span class="period">/month</span></div>
+          <a href="#download" class="pricing-btn pricing-btn-primary">Start Free Trial</a>
+          <ul class="pricing-features">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>Unlimited memories</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>Advanced family tree</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>Unlimited recipes</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>50 GB storage</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>Legacy letters</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>Health records</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>Document vault</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>Priority support</li>
+          </ul>
+        </div>
+        <div class="pricing-card reveal reveal-delay-3">
+          <h3>Family Plan</h3>
+          <p class="pricing-desc">Premium for the whole family</p>
+          <div class="pricing-price"><span class="amount">$14.99</span> <span class="period">/month</span></div>
+          <a href="#download" class="pricing-btn pricing-btn-outline">Start Free Trial</a>
+          <ul class="pricing-features">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>Everything in Premium</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>Up to 6 family members</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>200 GB shared storage</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>Family hubs</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>Parental controls</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>Dedicated support</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA / DOWNLOAD -->
+  <section class="cta-section" id="download">
+    <div class="cta-orb cta-orb-1"></div>
+    <div class="cta-orb cta-orb-2"></div>
+    <div class="container">
+      <div class="reveal">
+        <h2>Start Preserving Your Family's Legacy Today</h2>
+        <p>Available on Android, iOS, and Web. Free to get started.</p>
+        <div class="cta-btns">
+          <a href="#" class="cta-btn-white">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-1.2l2.56 1.484c.678.393.678 1.625 0 2.018l-2.56 1.484-2.54-2.493 2.54-2.493zM5.864 2.658L16.8 8.99l-2.302 2.302-8.634-8.634z"/></svg>
+            Google Play
+          </a>
+          <a href="#" class="cta-btn-white">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+            App Store
+          </a>
+          <a href="#" class="cta-btn-outline">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            Open Web App
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section section-alt" id="contact">
+    <div class="container">
+      <div class="section-header reveal">
+        <h2>Get In Touch</h2>
+        <p>Have a question? We'd love to hear from you.</p>
+      </div>
+      <div class="contact-grid reveal">
+        <div class="contact-form-card">
+          <form id="contactForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="fullName">Full Name</label>
+                <input class="form-input" type="text" id="fullName" name="fullName" placeholder="Your name" required>
+              </div>
+              <div class="form-group">
+                <label for="email">Email Address</label>
+                <input class="form-input" type="email" id="email" name="email" placeholder="you@example.com" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="subject">Subject</label>
+              <select class="form-select" id="subject" name="subject" required>
+                <option value="" disabled selected>Select a subject</option>
+                <option value="General Inquiry">General Inquiry</option>
+                <option value="Bug Report">Bug Report</option>
+                <option value="Feature Request">Feature Request</option>
+                <option value="Partnership">Partnership</option>
+                <option value="Support">Support</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea class="form-textarea" id="message" name="message" placeholder="Tell us more..." rows="5" required></textarea>
+            </div>
+            <button type="submit" class="form-submit" id="submitBtn">
+              Send Message
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            </button>
+          </form>
+        </div>
+        <div class="contact-info">
+          <div class="contact-info-card">
+            <div class="contact-info-icon" style="background:rgba(79,70,229,0.1)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#4F46E5" stroke-width="2" stroke-linecap="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            </div>
+            <div>
+              <h4>Email Us</h4>
+              <p>support@familyshell.app</p>
+              <p>privacy@familyshell.app</p>
+            </div>
+          </div>
+          <div class="contact-info-card">
+            <div class="contact-info-icon" style="background:rgba(5,150,105,0.1)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            </div>
+            <div>
+              <h4>Website</h4>
+              <p>familyshell.app</p>
+            </div>
+          </div>
+          <div class="contact-info-card">
+            <div class="contact-info-icon" style="background:rgba(124,58,237,0.1)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#7C3AED" stroke-width="2" stroke-linecap="round"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></svg>
+            </div>
+            <div>
+              <h4>Follow Us</h4>
+              <div class="social-links" style="margin-top:8px">
+                <a href="#" class="social-link" aria-label="Twitter">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></svg>
+                </a>
+                <a href="#" class="social-link" aria-label="Instagram">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg>
+                </a>
+                <a href="#" class="social-link" aria-label="Facebook">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                </a>
+                <a href="#" class="social-link" aria-label="LinkedIn">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:4px">
+          <div class="nav-logo-icon">FS</div>
+          <span style="font-weight:700;font-size:18px">Family Shell</span>
+        </div>
+        <p>Where Memories Become Legacy. Helping families preserve and share their precious moments for generations to come.</p>
+        <div class="footer-socials">
+          <a href="#" class="footer-social" aria-label="Twitter"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></svg></a>
+          <a href="#" class="footer-social" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/></svg></a>
+          <a href="#" class="footer-social" aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+          <a href="#" class="footer-social" aria-label="LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Product</h4>
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#download">Download</a>
+        <a href="#">Updates</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="#">About</a>
+        <a href="#">Blog</a>
+        <a href="#">Careers</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <a href="#">Terms of Service</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">GDPR</a>
+        <a href="#">Cookies</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Family Shell. All rights reserved.</p>
+      <p>Made with <span class="heart">&#10084;</span> for families everywhere</p>
+    </div>
+  </footer>
+
+  <div id="toast" class="form-toast" style="display:none"></div>
+
+  <script>
+    (function() {
+      /* ── NAV SCROLL ── */
+      var nav = document.getElementById('navbar');
+      var hamburger = document.getElementById('hamburgerBtn');
+      var mobileMenu = document.getElementById('mobileMenu');
+      var mobileOpen = false;
+
+      window.addEventListener('scroll', function() {
+        nav.classList.toggle('scrolled', window.scrollY > 50);
+      });
+
+      hamburger.addEventListener('click', function() {
+        mobileOpen = !mobileOpen;
+        mobileMenu.classList.toggle('open', mobileOpen);
+        hamburger.innerHTML = mobileOpen
+          ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>'
+          : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>';
+      });
+
+      mobileMenu.querySelectorAll('a').forEach(function(a) {
+        a.addEventListener('click', function() {
+          mobileOpen = false;
+          mobileMenu.classList.remove('open');
+          hamburger.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>';
+        });
+      });
+
+      /* ── SCROLL REVEAL ── */
+      var reveals = document.querySelectorAll('.reveal');
+      var observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.15, rootMargin: '-40px' });
+      reveals.forEach(function(el) { observer.observe(el); });
+
+      /* ── COUNTER ── */
+      var statNums = document.querySelectorAll('.stat-num[data-target]');
+      var counterObserver = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (!entry.isIntersecting) return;
+          var el = entry.target;
+          var target = parseFloat(el.dataset.target);
+          var suffix = el.dataset.suffix || '';
+          var isDecimal = el.dataset.decimal === 'true';
+          var duration = 2000;
+          var start = 0;
+          var startTime = null;
+
+          function animate(timestamp) {
+            if (!startTime) startTime = timestamp;
+            var progress = Math.min((timestamp - startTime) / duration, 1);
+            var eased = 1 - Math.pow(1 - progress, 3);
+            var current = eased * target;
+
+            if (isDecimal) {
+              el.textContent = current.toFixed(1) + suffix;
+            } else {
+              el.textContent = Math.floor(current).toLocaleString() + suffix;
+            }
+
+            if (progress < 1) {
+              requestAnimationFrame(animate);
+            }
+          }
+          requestAnimationFrame(animate);
+          counterObserver.unobserve(el);
+        });
+      }, { threshold: 0.5 });
+      statNums.forEach(function(el) { counterObserver.observe(el); });
+
+      /* ── CAROUSEL ── */
+      var track = document.getElementById('carouselTrack');
+      var viewport = document.getElementById('carouselViewport');
+      var dotsContainer = document.getElementById('carouselDots');
+      var slides = track.querySelectorAll('.carousel-slide');
+      var totalSlides = slides.length;
+      var currentSlide = 0;
+      var touchStartX = 0;
+      var touchEndX = 0;
+
+      for (var i = 0; i < totalSlides; i++) {
+        var dot = document.createElement('button');
+        dot.className = 'carousel-dot' + (i === 0 ? ' active' : '');
+        dot.setAttribute('aria-label', 'Go to slide ' + (i + 1));
+        dot.dataset.index = i;
+        dot.addEventListener('click', function() { goToSlide(parseInt(this.dataset.index)); });
+        dotsContainer.appendChild(dot);
+      }
+
+      function getSlideWidth() {
+        var w = window.innerWidth;
+        if (w <= 600) return 65;
+        if (w <= 900) return 40;
+        return 25;
+      }
+
+      function goToSlide(index) {
+        currentSlide = index;
+        var slidePercent = getSlideWidth();
+        var offset = -(index * slidePercent);
+        track.style.transform = 'translateX(' + offset + '%)';
+        track.style.transition = 'transform 0.4s ease';
+        var dots = dotsContainer.querySelectorAll('.carousel-dot');
+        dots.forEach(function(d, i) {
+          d.classList.toggle('active', i === index);
+        });
+      }
+
+      document.getElementById('carouselPrev').addEventListener('click', function() {
+        goToSlide(currentSlide > 0 ? currentSlide - 1 : totalSlides - 1);
+      });
+      document.getElementById('carouselNext').addEventListener('click', function() {
+        goToSlide(currentSlide < totalSlides - 1 ? currentSlide + 1 : 0);
+      });
+
+      viewport.addEventListener('touchstart', function(e) { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+      viewport.addEventListener('touchend', function(e) {
+        touchEndX = e.changedTouches[0].screenX;
+        var diff = touchStartX - touchEndX;
+        if (Math.abs(diff) > 50) {
+          if (diff > 0) goToSlide(currentSlide < totalSlides - 1 ? currentSlide + 1 : 0);
+          else goToSlide(currentSlide > 0 ? currentSlide - 1 : totalSlides - 1);
+        }
+      }, { passive: true });
+
+      /* ── CONTACT FORM ── */
+      var form = document.getElementById('contactForm');
+      var submitBtn = document.getElementById('submitBtn');
+      var toastEl = document.getElementById('toast');
+      var toastTimer;
+
+      function showToast(msg, type) {
+        clearTimeout(toastTimer);
+        toastEl.textContent = msg;
+        toastEl.className = 'form-toast ' + type;
+        toastEl.style.display = 'block';
+        toastTimer = setTimeout(function() { toastEl.style.display = 'none'; }, 4000);
+      }
+
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        var data = {
+          fullName: document.getElementById('fullName').value.trim(),
+          email: document.getElementById('email').value.trim(),
+          subject: document.getElementById('subject').value,
+          message: document.getElementById('message').value.trim()
+        };
+        if (!data.fullName || !data.email || !data.subject || !data.message) {
+          showToast('Please fill in all fields.', 'error');
+          return;
+        }
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = 'Sending...';
+
+        fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        })
+        .then(function(res) {
+          if (!res.ok) throw new Error('Failed');
+          return res.json();
+        })
+        .then(function() {
+          showToast('Message sent! We\'ll get back to you soon.', 'success');
+          form.reset();
+        })
+        .catch(function() {
+          showToast('Something went wrong. Please try again.', 'error');
+        })
+        .finally(function() {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = 'Send Message <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>';
+        });
+      });
+    })();
+  </script>
+</body>
 </html>
